@@ -1,0 +1,227 @@
+:root {
+  color-scheme: light;
+  --bg: #f3eee6;
+  --bg-card: #fffdf9;
+  --ink: #1c1916;
+  --ink-soft: #3f3a34;
+  --line: #d4cdc2;
+  --focus: #1a2b52;
+  --loanmate: #1a2b52;
+  --loanmate-btn: #1a2b52;
+  --loanmate-btn-hover: #243868;
+  --tracepace: #9a2f03;
+  --tracepace-btn: #9a2f03;
+  --tracepace-btn-hover: #7c2602;
+  --btn-ink: #fffdf9;
+  --shadow: 0 10px 28px rgba(28, 25, 22, 0.08);
+  --radius: 18px;
+  --max: 68rem;
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  color: var(--btn-ink);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+main {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.app-grid {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.4rem 1.35rem 1.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.app-card--loanmate {
+  border-top: 5px solid var(--loanmate);
+}
+
+.app-card--tracepace {
+  border-top: 5px solid var(--tracepace);
+}
+
+.app-mark {
+  margin-bottom: 1rem;
+}
+
+.app-mark svg {
+  display: block;
+}
+
+.app-card h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.app-kicker {
+  margin: 0.35rem 0 0.85rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.app-copy {
+  margin: 0 0 1.35rem;
+  color: var(--ink-soft);
+  flex-grow: 1;
+}
+
+.app-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  color: var(--btn-ink);
+  font-weight: 700;
+  text-decoration: none;
+  width: 100%;
+}
+
+.app-card--loanmate .app-link {
+  background: var(--loanmate-btn);
+}
+
+.app-card--tracepace .app-link {
+  background: var(--tracepace-btn);
+}
+
+.app-link:hover {
+  filter: brightness(1.08);
+}
+
+.app-card--loanmate .app-link:hover {
+  background: var(--loanmate-btn-hover);
+}
+
+.app-card--tracepace .app-link:hover {
+  background: var(--tracepace-btn-hover);
+}
+
+.app-link:focus-visible,
+.site-footer a:focus-visible,
+.skip-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.site-footer {
+  padding: 0 0 2.4rem;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (min-width: 760px) {
+  .site-header {
+    padding-top: 3.6rem;
+  }
+
+  .app-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  .app-card {
+    padding: 1.7rem 1.6rem 1.55rem;
+  }
+
+  .app-link {
+    width: fit-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
